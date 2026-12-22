@@ -1,0 +1,5 @@
+{
+  "dimensions": [{ "name": "country" }],
+  "metrics": [{ "name": "activeUsers" }],
+  "limit": 20
+}

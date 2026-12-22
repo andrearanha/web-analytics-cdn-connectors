@@ -1,0 +1,6 @@
+id: "custom.bunny"
+title: "Bunny CDN"
+description: "Read Bunny CDN pull zones, statistics, raw request logs and origin errors through the registered API key."
+include_in_prompt: true
+require_auth: true
+aliases: ["bunny.net", "Bunny"]

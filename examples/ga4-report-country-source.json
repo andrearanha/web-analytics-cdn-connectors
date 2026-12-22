@@ -1,0 +1,6 @@
+{
+  "dateRanges": [{ "startDate": "7daysAgo", "endDate": "today" }],
+  "dimensions": [{ "name": "country" }, { "name": "sessionSource" }],
+  "metrics": [{ "name": "sessions" }, { "name": "screenPageViews" }],
+  "limit": 50
+}

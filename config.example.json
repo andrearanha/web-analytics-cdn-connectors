@@ -1,0 +1,19 @@
+{
+  "_comment": "Copy to config.json (gitignored) and fill in real IDs. No secrets here.",
+  "sites": [
+    {
+      "label": "site-a",
+      "domain_example": "example.com",
+      "bunny_pull_zone_id": 0,
+      "ga4_property_id": "000000000",
+      "gsc_site_url": "sc-domain:example.com"
+    },
+    {
+      "label": "site-b",
+      "domain_example": "example.org",
+      "bunny_pull_zone_id": 0,
+      "ga4_property_id": "000000000",
+      "gsc_site_url": "https://www.example.org/"
+    }
+  ]
+}

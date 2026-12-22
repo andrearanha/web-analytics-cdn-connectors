@@ -1,0 +1,6 @@
+id: "custom.ga4"
+title: "Google Analytics 4"
+description: "Read GA4 account summaries, reports and realtime data through the registered OAuth credential."
+include_in_prompt: true
+require_auth: true
+aliases: ["GA4", "Google Analytics"]
