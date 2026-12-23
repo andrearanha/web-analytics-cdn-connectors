@@ -4,7 +4,7 @@
 
 - The helper lives at `~/workspace/custom-connectors/custom.bunny/bin/bunny.py`. Every operation reads data. No operation writes, blocks, purges or changes configuration.
 
-- Status is prepared but not yet connected. The user configures the credential at home. Until then every live call fails for missing credential and that is expected.
+- Validated live against a real account with a scoped read-only key: list pull zones, statistics, origin errors and raw logs all work with the permissions below.
 
 ## Connect
 
@@ -19,7 +19,7 @@
 }
 ```
 
-- Ask the user for a scoped API key with read permissions such as `PullZone.Read` and `PullZone.Statistics`. Accept the account key only if the scoped key proves unable to read logs or origin errors, and warn that the account key can manage and delete everything.
+- Ask the user for a scoped API key with exactly these read-only permissions (dashboard labels): **CDN Pull Zones** (`Read`, `Statistics`, `Logs`) and **Audit Log** (`Read`). Without the `Logs` permission, Logging API v2 returns 403 even though list, statistics and origin errors succeed; scoped keys cannot be edited, so mint a new key with the full set and reconnect the same credential. The account key is not needed; warn that it can manage and delete everything if the user suggests it.
 
 - Prove access with a harmless read after connecting:
 
@@ -41,13 +41,13 @@ python3 ~/workspace/custom-connectors/custom.bunny/bin/bunny.py list-pull-zones
 
 ## List pull zones
 
-- List pull zones to learn each site pull zone id and hostnames. This reads data and is untested against a live account until the user connects.
+- List pull zones to learn each site pull zone id and hostnames. This reads data. The response is huge (full zone configuration, including error-page HTML): parse out `Id`, `Name`, `Hostnames` and `EnableLogging`; never dump it raw.
 
 ```text
 python3 ~/workspace/custom-connectors/custom.bunny/bin/bunny.py list-pull-zones
 ```
 
-- Read the `Id` and `Hostnames` fields from each item in `Items`.
+- The response is a JSON array of pull zone objects; read `Id` and `Hostnames` from each item.
 
 ## Get one pull zone
 
@@ -97,7 +97,7 @@ python3 ~/workspace/custom-connectors/custom.bunny/bin/bunny.py origin-errors <p
 
 - This connector cannot block traffic, create edge rules, purge cache or change any configuration. Mitigation stays a human decision in the Bunny dashboard.
 
-- Live behavior is unverified until the user connects a credential and the first read succeeds.
+- Live behavior verified for all operations with the scoped key above.
 
 ## Related skills
 

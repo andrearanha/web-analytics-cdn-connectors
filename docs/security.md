@@ -2,12 +2,13 @@
 
 ## Least privilege
 
-- **Bunny**: use a scoped API key with read-only permissions
-  (`PullZone.Read`, `PullZone.Statistics`, and a logging permission if your
-  account offers one). The Bunny account key can manage and delete
-  everything; use it only if the scoped key provably cannot read logs or
-  origin errors, and treat it as a high-power secret (short expiry, rotate at
-  the first sign of trouble).
+- **Bunny**: use a scoped API key with exactly these read-only permissions
+  (dashboard labels): **CDN Pull Zones** (`Read`, `Statistics`, `Logs`) and
+  **Audit Log** (`Read`). Validated live: all four operations (list pull
+  zones, statistics, origin errors, raw logs) work with this set, and raw
+  logs return `403` without the `Logs` permission. The Bunny account key can
+  manage and delete everything and is not needed here; treat it as a
+  high-power secret if you ever use it elsewhere.
 - **Google**: scopes `analytics.readonly` and `webmasters.readonly`. No
   `analytics.edit` / `webmasters` (write) for monitoring.
 - **Google account**: authorize with an account that sees only the properties

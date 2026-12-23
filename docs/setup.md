@@ -6,15 +6,19 @@
 
 1. Bunny dashboard → **Account → Scoped API keys → Create API Key**.
 2. Name it something like `muse-readonly` and set an expiry (e.g. 1 year).
-3. Do **not** enable "Grant all permissions and resources". Select read-only:
-   - `PullZone.Read` — list/get pull zones
-   - `PullZone.Statistics` — statistics
-   - A logging/origin-errors permission, if the dashboard offers one for your
-     account. If the scoped key cannot reach the Logging API or Origin Errors
-     (401/403 there, success elsewhere), either widen the scoped key with the
-     permission the dashboard indicates, or fall back to the account key
-     (Account Settings → API Keys) knowing it can do everything — see
-     `security.md`. Start scoped; widen only with evidence.
+3. Do **not** enable "Grant all permissions and resources". Select exactly
+   these read-only permissions (dashboard labels, validated live):
+   - **CDN Pull Zones**: `Read`, `Statistics`, `Logs`
+   - **Audit Log**: `Read`
+
+   The `Logs` permission is required for the Logging API v2 (raw access
+   logs): without it, that endpoint returns `403` ("The scoped API key does
+   not have permission to read the logs of this pull zone") even when list,
+   statistics and origin errors succeed. Origin errors worked without it.
+   Scoped keys cannot be edited — if you missed a permission, create a new
+   key with the full set, reconnect the same credential, then delete the old
+   key. You do not need the account key (Account Settings → API Keys) for
+   this connector; see `security.md`.
 4. List endpoints (e.g. list pull zones) need access to all resources of that
    product on the scoped key.
 5. Copy the key once and paste it **only** into the Muse secure card

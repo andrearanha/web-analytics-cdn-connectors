@@ -6,7 +6,7 @@ for a key in chat: everything goes through the secure card.
 
 Your prerequisites (5–10 min, details in `docs/setup.md`):
 
-1. Bunny: create a **scoped, read-only API key**.
+1. Bunny: create a **scoped, read-only API key** with exactly: **CDN Pull Zones** (`Read`, `Statistics`, `Logs`) and **Audit Log** (`Read`). Without `Logs`, raw access logs return 403.
 2. Google Cloud: project with the APIs enabled + an OAuth 2.0 client
    (Web application).
 3. Know which GA4 properties and Search Console properties belong to your
@@ -31,7 +31,7 @@ Paste the scoped API key into the secure card. Then verify:
 python3 ~/workspace/custom-connectors/custom.bunny/bin/bunny.py list-pull-zones
 ```
 
-Expected: JSON with `Items` listing your pull zones. Note each site's `Id`
+Expected: a JSON array listing your pull zones (the full config per zone — parse out `Id`/`Name`/`Hostnames`, do not dump it raw). Note each site's `Id`
 and fill a local `config.json` from `config.example.json` (never commit the
 filled one).
 
